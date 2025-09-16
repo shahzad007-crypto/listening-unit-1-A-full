@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Practice Worksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            padding: 2rem;
+            color: #1a202c;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c5282;
+        }
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: #f7fafc;
+            border-radius: 0.75rem;
+            border: 1px solid #e2e8f0;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+        .question {
+            margin-bottom: 1rem;
+        }
+        .question label {
+            font-weight: 500;
+            color: #4a5568;
+        }
+        .answer-input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 0.5rem;
+            background-color: #edf2f7;
+            transition: all 0.2s ease-in-out;
+        }
+        .answer-input:focus {
+            outline: none;
+            border-color: #4c68d1;
+            box-shadow: 0 0 0 2px rgba(76, 104, 209, 0.25);
+        }
+        .submit-btn, .reset-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: 2rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #4c68d1;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .submit-btn:hover:not(:disabled), .reset-btn:hover:not(:disabled) {
+            background-color: #3851b4;
+        }
+        .submit-btn:disabled, .reset-btn:disabled {
+            background-color: #a0aec0;
+            cursor: not-allowed;
+        }
+        .score-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        .score-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .score-modal.show .modal-content {
+            transform: scale(1);
+        }
+        .score-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: #e53e3e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            border: 1px solid #cbd5e0;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background-color: #e2e8f0;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .radio-options label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="text-xl md:text-2xl font-bold">LEVEL 3 LISTENING PRACTICE MATERIAL</h1>
+        </header>
+
+        <form id="quizForm">
+
+            <!-- SECTION 1 -->
+            <div class="section">
+                <div class="section-title">SECTION 1 Questions 1-9</div>
+                <p class="text-sm md:text-base">Listen to the recording and answer questions 1-9. You will hear the conversation twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.</p>
+
+                <h4 class="font-bold mt-4">Questions 1-3</h4>
+                <p class="text-sm md:text-base">Do the following statements agree with the information given in the recording? In the correct space on your answer sheet, write:</p>
+                <ul class="text-sm md:text-base mb-4">
+                    <li>**TRUE (T)** if the statement agrees with the information</li>
+                    <li>**FALSE (F)** if the statement contradicts the information</li>
+                </ul>
+                <div class="question">
+                    <p>1. In some parts of the world, it is not unusual for people to live to 100 years or longer.</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="q1" value="T"> T</label>
+                        <label><input type="radio" name="q1" value="F"> F</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>2. Men in Sardinia have a lot of stress in their lives.</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="q2" value="T"> T</label>
+                        <label><input type="radio" name="q2" value="F"> F</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>3. Okinawans have very low rates of cancer and heart disease.</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="q3" value="T"> T</label>
+                        <label><input type="radio" name="q3" value="F"> F</label>
+                    </div>
+                </div>
+
+                <h4 class="font-bold mt-4">Questions 4-6</h4>
+                <p class="text-sm md:text-base">Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.</p>
+                <div class="question">
+                    <p>4. What is one possible reason why Sardinian men live to be 100?</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="q4" value="B"> B. They don't have a lot of stress.</label>
+                        <label><input type="radio" name="q4" value="A"> A. They worry a lot.</label>
+                        <label><input type="radio" name="q4" value="C"> C. They take care of the house and money.</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>5. What do Okinawans eat that may help with their health?</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="q5" value="B"> B. A lot of fresh vegetables and a little meat and fish.</label>
+                        <label><input type="radio" name="q5" value="A"> A. A lot of meat and fish.</label>
+                        <label><input type="radio" name="q5" value="C"> C. Only fresh vegetables.</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>6. Tara Sorenson's job is to keep everyone in the...</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="q6" value="C"> C. community healthy.</label>
+                        <label><input type="radio" name="q6" value="A"> A. college healthy.</label>
+                        <label><input type="radio" name="q6" value="B"> B. hospital healthy.</label>
+                    </div>
+                </div>
+
+                <h4 class="font-bold mt-4">Questions 7-9</h4>
+                <p class="text-sm md:text-base">Write no more than **TWO WORDS** for each answer. Write the answer in the correct space on your answer sheet.</p>
+                <div class="question">
+                    <label for="q7">7. In which country were researchers surprised to find as many men as women over 100 years old?</label>
+                    <input type="text" id="q7" name="q7" class="answer-input">
+                </div>
+                <div class="question">
+                    <label for="q8">8. Besides having a positive attitude, what is another habit of Okinawans mentioned that helps prevent health problems?</label>
+                    <input type="text" id="q8" name="q8" class="answer-input">
+                </div>
+                <div class="question">
+                    <label for="q9">9. Tara Sorenson is a what kind of nurse?</label>
+                    <input type="text" id="q9" name="q9" class="answer-input">
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="section">
+                <div class="section-title">SECTION 2 Questions 10-15</div>
+                <p class="text-sm md:text-base">Listen to Tara Sorenson speaking and complete the table below. You will hear the talk twice.</p>
+                <p class="text-sm md:text-base mb-4">Write **NO MORE THAN ONE WORD OR A NUMBER** for each answer.</p>
+
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Health Factor</th>
+                                <th>Benefit to Health</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Getting blood pressure **10.** <input type="text" name="q10" class="answer-input inline-block w-3/5 md:w-1/2"></td>
+                                <td>It helps prevent heart disease.</td>
+                            </tr>
+                            <tr>
+                                <td>Losing **11.** <input type="text" name="q11" class="answer-input inline-block w-3/5 md:w-1/2"> pounds</td>
+                                <td>It can help lower your blood pressure.</td>
+                            </tr>
+                            <tr>
+                                <td>Healthy eating **12.** <input type="text" name="q12" class="answer-input inline-block w-3/5 md:w-1/2"></td>
+                                <td>Can help keep your weight and blood pressure down.</td>
+                            </tr>
+                            <tr>
+                                <td>Eating less **13.** <input type="text" name="q13" class="answer-input inline-block w-3/5 md:w-1/2"> and sugar</td>
+                                <td>Can help prevent heart disease.</td>
+                            </tr>
+                            <tr>
+                                <td>Eating healthy **14.** <input type="text" name="q14" class="answer-input inline-block w-3/5 md:w-1/2"> foods</td>
+                                <td>Can help prevent heart disease.</td>
+                            </tr>
+                            <tr>
+                                <td>Controlling blood **15.** <input type="text" name="q15" class="answer-input inline-block w-3/5 md:w-1/2"></td>
+                                <td>It can help prevent heart disease.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="section">
+                <div class="section-title">SECTION 3 Questions 16-25</div>
+                <p class="text-sm md:text-base">Listen to a lecturer speaking and complete the notes below. You will hear the lecture twice.</p>
+                <p class="text-sm md:text-base mb-4">Write **NO MORE THAN ONE WORD AND/OR A NUMBER** for each answer.</p>
+
+                <h4 class="font-bold mb-2">WAYS TO PREVENT HEART DISEASE</h4>
+                <div class="question">
+                    <p>**16.** <input type="text" name="q16" class="answer-input inline-block w-3/5 md:w-1/2"> : It is an unhealthy habit.</p>
+                </div>
+
+                <h4 class="font-bold mt-4 mb-2">Regular Exercise:</h4>
+                <div class="question">
+                    <p>Do it **17.** <input type="text" name="q17" class="answer-input inline-block w-1/4 md:w-1/6"> or five times a week.</p>
+                </div>
+                <div class="question">
+                    <p>Exercise for at least **18.** <input type="text" name="q18" class="answer-input inline-block w-1/4 md:w-1/6"> minutes.</p>
+                </div>
+                <div class="question">
+                    <p>Choose an activity you **19.** <input type="text" name="q19" class="answer-input inline-block w-1/4 md:w-1/6">.</p>
+                </div>
+
+                <h4 class="font-bold mt-4 mb-2">Deal with Stress:</h4>
+                <div class="question">
+                    <p>It can contribute to stress and you should deal with it in a **20.** <input type="text" name="q20" class="answer-input inline-block w-1/4 md:w-1/6"> way.</p>
+                </div>
+                <div class="question">
+                    <p>You will have a better attitude and feel more **21.** <input type="text" name="q21" class="answer-input inline-block w-1/4 md:w-1/6">.</p>
+                </div>
+
+                <h4 class="font-bold mt-4 mb-2">Additional Advice:</h4>
+                <div class="question">
+                    <p>It is also important to visit your **22.** <input type="text" name="q22" class="answer-input inline-block w-1/4 md:w-1/6"> regularly.</p>
+                </div>
+                <div class="question">
+                    <p>A healthy diet can help control your **23.** <input type="text" name="q23" class="answer-input inline-block w-1/4 md:w-1/6"> sugar.</p>
+                </div>
+                <div class="question">
+                    <p>**24.** <input type="text" name="q24" class="answer-input inline-block w-1/4 md:w-1/6"> blood pressure can contribute to heart disease.</p>
+                </div>
+                <div class="question">
+                    <p>If you follow this advice, you will live a **25.** <input type="text" name="q25" class="answer-input inline-block w-1/4 md:w-1/6"> life.</p>
+                </div>
+            </div>
+            
+            <button type="button" id="submitBtn" class="submit-btn">Submit</button>
+            <button type="button" id="resetBtn" class="reset-btn hidden">Reset</button>
+        </form>
+
+        <div id="scoreModal" class="score-modal">
+            <div class="modal-content">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">Your Score</h2>
+                <p id="scoreText" class="score-text">0 / 25</p>
+                <p id="resetMessage" class="mt-4 text-sm"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const answers = {
+            q1: "T",
+            q2: "F",
+            q3: "T",
+            q4: "B",
+            q5: "B",
+            q6: "C",
+            q7: "Sardinia",
+            q8: "gardening",
+            q9: "Public health",
+            q10: "checked",
+            q11: "five or ten",
+            q12: "habits",
+            q13: "salt",
+            q14: "protein",
+            q15: "sugar",
+            q16: "Smoking",
+            q17: "four",
+            q18: "30",
+            q19: "enjoy",
+            q20: "healthy",
+            q21: "relaxed",
+            q22: "doctor",
+            q23: "high",
+            q24: "High",
+            q25: "longer"
+        };
+
+        const form = document.getElementById('quizForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const scoreModal = document.getElementById('scoreModal');
+        const scoreText = document.getElementById('scoreText');
+        const resetMessage = document.getElementById('resetMessage');
+        const lastAttemptKey = 'lastAttemptTime';
+        const modalContent = document.querySelector('.modal-content');
+
+        submitBtn.addEventListener('click', () => {
+            let score = 0;
+            const now = new Date().getTime();
+            const lastAttemptTime = localStorage.getItem(lastAttemptKey);
+
+            if (lastAttemptTime && (now - lastAttemptTime < 3600000)) {
+                showModal(`You have already submitted this test. Please wait to attempt again.`);
+                submitBtn.disabled = true;
+                resetBtn.classList.remove('hidden');
+                return;
+            }
+
+            const questions = form.querySelectorAll('input, select');
+            questions.forEach(input => {
+                const qName = input.name;
+                const correct = answers[qName];
+                let userAnswer = "";
+
+                if (input.type === 'radio') {
+                    if (input.checked) {
+                        userAnswer = input.value;
+                    }
+                } else if (input.type === 'text') {
+                    userAnswer = input.value.trim();
+                }
+
+                if (userAnswer && correct) {
+                    // Specific case for multi-word answers where order doesn't matter
+                    if (correct.includes(" ")) {
+                         const correctWords = correct.toLowerCase().split(/\s+/).sort().join(" ");
+                         const userWords = userAnswer.toLowerCase().split(/\s+/).sort().join(" ");
+                         if (correctWords === userWords) {
+                            score++;
+                         }
+                    }
+                    // For single words or fixed phrases, and proper nouns
+                    else {
+                        if (userAnswer.toLowerCase() === correct.toLowerCase()) {
+                             score++;
+                        }
+                    }
+                }
+            });
+            
+            showModal(`Your Score is <span class="score-text">${score} / ${Object.keys(answers).length}</span>`);
+            submitBtn.disabled = true;
+            localStorage.setItem(lastAttemptKey, now);
+            checkResetTime();
+        });
+
+        function checkResetTime() {
+            const lastAttemptTime = localStorage.getItem(lastAttemptKey);
+            if (lastAttemptTime) {
+                const now = new Date().getTime();
+                const timeElapsed = now - lastAttemptTime;
+                const timeLeft = 3600000 - timeElapsed; // 60 minutes in milliseconds
+                if (timeLeft > 0) {
+                    const minutes = Math.floor(timeLeft / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    resetMessage.innerHTML = `You can try again in ${minutes} minutes and ${seconds} seconds.`;
+                    setTimeout(checkResetTime, 1000);
+                } else {
+                    resetBtn.classList.remove('hidden');
+                    resetMessage.innerHTML = 'You can now try again.';
+                }
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+        }
+
+        resetBtn.addEventListener('click', () => {
+            localStorage.removeItem(lastAttemptKey);
+            location.reload();
+        });
+
+        function showModal(message) {
+            scoreModal.classList.add('show');
+            modalContent.innerHTML = `<h2 class="text-2xl md:text-3xl font-bold mb-4">Your Score</h2><p>${message}</p><button onclick="closeModal()" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md">Close</button>`;
+        }
+
+        function closeModal() {
+            scoreModal.classList.remove('show');
+        }
+
+        // Initial check on page load
+        window.onload = checkResetTime;
+
+    </script>
+</body>
+</html>
